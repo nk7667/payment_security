@@ -1,0 +1,11 @@
+## Local database artifacts
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+
+## Local key/certificate material
+backend/src/main/resources/keystore.p12
+backend/keys/*.json
+
+## Packaged archives
+*.zip

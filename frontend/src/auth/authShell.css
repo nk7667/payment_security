@@ -1,0 +1,79 @@
+.paysec-auth {
+  position: relative;
+  min-height: calc(100svh - 2 * clamp(12px, 2.2vw, 28px));
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 2.2vw, 28px);
+}
+
+.paysec-auth__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(1200px 500px at 10% 0%, rgba(22, 119, 255, 0.28), transparent 55%),
+    radial-gradient(900px 520px at 90% 10%, rgba(170, 59, 255, 0.22), transparent 55%),
+    radial-gradient(700px 500px at 50% 100%, rgba(20, 184, 166, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.02), rgba(0, 0, 0, 0));
+  filter: saturate(1.05);
+}
+
+.paysec-auth__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.paysec-auth__wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+}
+
+.paysec-auth__header {
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.paysec-auth__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: rgba(0, 0, 0, 0.75);
+  margin-bottom: 10px;
+}
+
+.paysec-auth__card {
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.58);
+  box-shadow: rgba(0, 0, 0, 0.08) 0 20px 50px -25px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .paysec-auth__brand {
+    color: rgba(255, 255, 255, 0.82);
+  }
+  .paysec-auth__card {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(22, 23, 29, 0.55);
+    box-shadow: rgba(0, 0, 0, 0.5) 0 20px 50px -25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paysec-auth__bg {
+    filter: none;
+  }
+}
+

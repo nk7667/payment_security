@@ -1,0 +1,51 @@
+:root {
+  --motion-fast: 120ms;
+  --motion-mid: 180ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 克制：默认只做轻量入场和 hover 反馈 */
+@keyframes paysec-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.paysec-page {
+  animation: paysec-fade-up var(--motion-mid) var(--ease-out) both;
+}
+
+.paysec-card-hover {
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out);
+}
+.paysec-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: rgba(0, 0, 0, 0.06) 0 10px 18px -10px;
+}
+
+.paysec-cta {
+  transition: transform var(--motion-fast) var(--ease-spring);
+}
+.paysec-cta:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paysec-page {
+    animation: none !important;
+  }
+  .paysec-card-hover,
+  .paysec-cta {
+    transition: none !important;
+  }
+}
+
